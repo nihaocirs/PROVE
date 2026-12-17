@@ -6,7 +6,7 @@
 
 ## When the simulator reports success
 
-In these three rollouts, the simulator reported success. PROVE and human reviewers marked all three as failures. Each animation shows the last second of the rollout from the left, right, and wrist cameras. Select an animation to view it at full size.
+For these three examples, the benchmark manifest records simulator success. The archived M3 predictions and human labels both indicate failure. Each animation shows the last second of the rollout from the left, right, and wrist cameras. Select an animation to view it at full size.
 
 | Task | Terminal views | Simulator | PROVE (M3) | Human |
 |---|---|:---:|:---:|:---:|
@@ -16,7 +16,7 @@ In these three rollouts, the simulator reported success. PROVE and human reviewe
 
 ## Results
 
-Human agreement on XR1-Val6500 covers **6,500 rollouts across 65 actions**. Lower error rates are better. Latency and peak GPU memory were measured on one NVIDIA RTX PRO 4500.
+The following results are from [Tables 2 and 4](paper/PROVE.pdf). Table 2 compares evaluator decisions with human labels on **6,500 rollouts across 65 actions**. Lower error rates are better. Latency and peak GPU memory were measured on one NVIDIA RTX PRO 4500.
 
 | Evaluator | Agreement ↑ | Wrong acceptance ↓ | Success rejection ↓ | Seconds / episode ↓ | Peak GB ↓ |
 |---|---:|---:|---:|---:|---:|
@@ -25,7 +25,9 @@ Human agreement on XR1-Val6500 covers **6,500 rollouts across 65 actions**. Lowe
 | PROVE (M3, 8B) | **96.83%** | **5.84%** | **1.22%** | 10.21 | 16.95 |
 | PROVE-Lite (4B) | 91.20% | 6.21% | 10.69% | **0.27** | **8.97** |
 
-[Tables 2 and 4](paper/PROVE.pdf) report these measurements. Wrong acceptance counts human failures judged successful. Success rejection counts human successes judged failed. Each rate uses its own human reference class as the denominator.
+Wrong acceptance counts human failures judged successful. Success rejection counts human successes judged failed. Each rate uses its own human reference class as the denominator.
+
+**Data note.** The current benchmark manifest's `native_success` field yields different aggregate results from the simulator row in Table 2. The source of the discrepancy remains unresolved.
 
 ## Setup
 
