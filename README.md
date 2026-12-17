@@ -1,12 +1,12 @@
 <h1 align="center">PROVE</h1>
 <p align="center"><strong>Predict-to-Specify and Observe-to-Verify for Human-Aligned Evaluation of Mobile Manipulation</strong></p>
-<p align="center"><a href="paper/PROVE.pdf">Paper</a> · <a href="#when-the-simulator-reports-success">Examples</a> · <a href="#results">Results</a> · <a href="#setup">Setup</a> · <a href="#prove">PROVE</a> · <a href="#prove-lite">PROVE-Lite</a> · <a href="#citation">Citation</a></p>
+<p align="center"><a href="PROVE-release-private/paper/PROVE.pdf">Paper</a> · <a href="#when-the-simulator-reports-success">Examples</a> · <a href="#results">Results</a> · <a href="#setup">Setup</a> · <a href="#prove">PROVE</a> · <a href="#prove-lite">PROVE-Lite</a> · <a href="#citation">Citation</a></p>
 
 **Did the robot finish the task?** A mug can reach the inside of a cabinet while the robot still holds it. PROVE checks whether the shelf supports the mug and whether the gripper has released it. When an attempt fails, the evaluator can explain which condition the robot missed.
 
 ## When the simulator reports success
 
-For these three examples, the benchmark manifest records simulator success. The archived M3 predictions and human labels both indicate failure. Each animation shows the last second of the rollout from the left, right, and wrist cameras. Select an animation to view it at full size.
+For these three examples, the benchmark manifest records simulator success. The PROVE column shows the archived M3 predictions for these episodes. Each animation shows the last second of the rollout from the left, right, and wrist cameras. Select an animation to view it at full size.
 
 | Task | Terminal views | Simulator | PROVE (M3) | Human |
 |---|---|:---:|:---:|:---:|
@@ -16,7 +16,7 @@ For these three examples, the benchmark manifest records simulator success. The 
 
 ## Results
 
-The following results are from [Tables 2 and 4](paper/PROVE.pdf). Table 2 compares evaluator decisions with human labels on **6,500 rollouts across 65 actions**. Lower error rates are better. Latency and peak GPU memory were measured on one NVIDIA RTX PRO 4500.
+The following results are from [Tables 2 and 4](PROVE-release-private/paper/PROVE.pdf). Table 2 compares evaluator decisions with human labels on **6,500 rollouts across 65 actions**. Lower error rates are better. Latency and peak GPU memory were measured on one NVIDIA RTX PRO 4500.
 
 | Evaluator | Agreement ↑ | Wrong acceptance ↓ | Success rejection ↓ | Seconds / episode ↓ | Peak GB ↓ |
 |---|---:|---:|---:|---:|---:|
@@ -31,14 +31,18 @@ Wrong acceptance counts human failures judged successful. Success rejection coun
 
 ## Setup
 
-Use Linux, Python 3.12 and a CUDA GPU with BF16 support. Run commands from the repository root. Choose one evaluator to install. Both accept the same prepared examples.
+Use Linux, Python 3.12 and a CUDA GPU with BF16 support. From the repository root, enter the source directory and run the remaining commands there. Choose one evaluator to install. Both accept the same prepared examples.
+
+```bash
+cd PROVE-release-private
+```
 
 <details>
 <summary><strong>Set up with Codex</strong></summary>
 
 Copy this prompt into Codex from the repository root.
 
-> Read AGENTS.md and README.md. Check Python, GPU and BF16 availability. Set up PROVE-Lite in its own environment. Check XR1_DIR, BASE_4B and LITE_CKPT, and report missing assets before downloading anything. Prepare three examples, run inference in a fresh output directory and verify that each episode has a verdict, condition checks and reward. Report actual results and any failures.
+> Read README.md and PROVE-release-private/AGENTS.md. Run the commands inside PROVE-release-private/. Check Python, GPU and BF16 availability. Set up PROVE-Lite in its own environment. Check XR1_DIR, BASE_4B and LITE_CKPT, and report missing assets before downloading anything. Prepare three examples, run inference in a fresh output directory and verify that each episode has a verdict, condition checks and reward. Report actual results and any failures.
 
 </details>
 
@@ -73,10 +77,10 @@ export XR1_DIR="$PWD/benchmark"
   done
 )
 .venv-data/bin/python -m pip install pillow
-.venv-data/bin/python prepare_samples.py "$XR1_DIR"
+.venv-data/bin/python prepare_samples.py "$XR1_DIR" --limit 3
 ```
 
-This selects three simulator–human disagreements in manifest order. It verifies image hashes and splits the camera views. The model receives `samples/manifest.json`. Reference verdicts stay in `samples/labels.json`. These examples illustrate disagreement and do not estimate overall accuracy. Use `--limit 0 --out evaluation` to prepare all six-frame episodes. Keep the source images in place.
+This selects the first three six-frame episodes where the simulator and human labels disagree. The script verifies the image hashes and separates the three camera views. It writes model inputs to `samples/manifest.json` and reference labels to `samples/labels.json`. Use `--limit 0 --out evaluation` to prepare all 6,499 six-frame episodes. Keep the source images in place.
 
 ## PROVE
 
@@ -96,7 +100,7 @@ python3.12 -m venv .venv-prove
   --labels samples/labels.json --methods M3 --output runs/prove/metrics.json
 ```
 
-Inspect `runs/prove/M3.json` and `runs/prove/errors.json`. To compare all stages, use `--methods M1 M2 M3` in both commands and choose a new run directory. [Base model](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [Input format](prove/input_example.json)
+Inspect `runs/prove/M3.json` and `runs/prove/errors.json`. To compare all stages, use `--methods M1 M2 M3` in both commands and choose a new run directory. [Base model](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [Input format](PROVE-release-private/prove/input_example.json)
 
 ## PROVE-Lite
 
@@ -118,8 +122,8 @@ python3.12 -m venv .venv-lite
   --output runs/lite/predictions.json
 ```
 
-Use a fresh output filename for each run. Inspect [the reward function](prove_lite/reward.py) and [the condition schema](prove_lite/schema.json) to interpret predictions.
+Use a fresh output filename for each run. Inspect [the reward function](PROVE-release-private/prove_lite/reward.py) and [the condition schema](PROVE-release-private/prove_lite/schema.json) to interpret predictions.
 
 ## Citation
 
-*PROVE: Predict-to-Specify and Observe-to-Verify for Human-Aligned Evaluation of Mobile Manipulation.* [Manuscript](paper/PROVE.pdf).
+*PROVE: Predict-to-Specify and Observe-to-Verify for Human-Aligned Evaluation of Mobile Manipulation.* [Manuscript](PROVE-release-private/paper/PROVE.pdf).
