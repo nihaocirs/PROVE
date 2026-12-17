@@ -1,0 +1,60 @@
+[
+  {
+    "episode_id": "replace_with_actual_episode_id",
+    "task": "CloseFridge",
+    "instruction": "Close the fridge door.",
+    "initial_image": "images/initial.jpg",
+    "object_reference": "images/object.jpg",
+    "goal_image": "images/predicted_goal.jpg",
+    "frames": [
+      {
+        "relative_seconds": -1.0,
+        "views": {
+          "left": "images/F1_left.jpg",
+          "right": "images/F1_right.jpg",
+          "wrist": "images/F1_wrist.jpg"
+        }
+      },
+      {
+        "relative_seconds": -0.8,
+        "views": {
+          "left": "images/F2_left.jpg",
+          "right": "images/F2_right.jpg",
+          "wrist": "images/F2_wrist.jpg"
+        }
+      },
+      {
+        "relative_seconds": -0.6,
+        "views": {
+          "left": "images/F3_left.jpg",
+          "right": "images/F3_right.jpg",
+          "wrist": "images/F3_wrist.jpg"
+        }
+      },
+      {
+        "relative_seconds": -0.4,
+        "views": {
+          "left": "images/F4_left.jpg",
+          "right": "images/F4_right.jpg",
+          "wrist": "images/F4_wrist.jpg"
+        }
+      },
+      {
+        "relative_seconds": -0.2,
+        "views": {
+          "left": "images/F5_left.jpg",
+          "right": "images/F5_right.jpg",
+          "wrist": "images/F5_wrist.jpg"
+        }
+      },
+      {
+        "relative_seconds": 0.0,
+        "views": {
+          "left": "images/F6_left.jpg",
+          "right": "images/F6_right.jpg",
+          "wrist": "images/F6_wrist.jpg"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+Use README.md for commands. Keep the two GPU environments separate. Run prepare_samples.py on a local XR1 validation export. Never pass labels to either inference entry point. Keep datasets, credentials, weights and generated runs outside version control. Check output IDs against input IDs. Report missing inputs and distinguish a loader check from a GPU run.

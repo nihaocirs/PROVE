@@ -1,0 +1,9 @@
+{
+  "backbone": "Qwen3-VL-8B-Instruct",
+  "dtype": "bfloat16",
+  "seed": 1234,
+  "min_pixels": 65536,
+  "max_pixels": 196608,
+  "max_new_tokens": 650,
+  "do_sample": false
+}

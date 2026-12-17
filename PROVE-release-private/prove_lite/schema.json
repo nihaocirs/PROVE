@@ -1,0 +1,1557 @@
+{
+  "version": "prove-lite-65actions-44classes",
+  "binary_weight": 0.8,
+  "observations": {
+    "door_closed.closed": {
+      "condition": "door_closed",
+      "description": "Flush against the body",
+      "penalty": 0.0,
+      "paper_class_id": 1
+    },
+    "door_closed.gap": {
+      "condition": "door_closed",
+      "description": "A visible gap remains",
+      "penalty": 0.3,
+      "paper_class_id": 2
+    },
+    "door_closed.open": {
+      "condition": "door_closed",
+      "description": "Still clearly open",
+      "penalty": 1.0,
+      "paper_class_id": 3
+    },
+    "door_closed.unknown": {
+      "condition": "door_closed",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 4
+    },
+    "lid_seated.seated": {
+      "condition": "lid_seated",
+      "description": "Aligned with the opening and closed",
+      "penalty": 0.0,
+      "paper_class_id": 5
+    },
+    "lid_seated.offset": {
+      "condition": "lid_seated",
+      "description": "Off the opening or tilted",
+      "penalty": 0.3,
+      "paper_class_id": 6
+    },
+    "lid_seated.open": {
+      "condition": "lid_seated",
+      "description": "Opening still exposed",
+      "penalty": 1.0,
+      "paper_class_id": 7
+    },
+    "lid_seated.unknown": {
+      "condition": "lid_seated",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 8
+    },
+    "mug_aligned.aligned": {
+      "condition": "mug_aligned",
+      "description": "Mug opening under the nozzle",
+      "penalty": 0.0,
+      "paper_class_id": 9
+    },
+    "mug_aligned.offset": {
+      "condition": "mug_aligned",
+      "description": "Mug off the nozzle",
+      "penalty": 0.6,
+      "paper_class_id": 10
+    },
+    "mug_aligned.absent": {
+      "condition": "mug_aligned",
+      "description": "No target mug under the nozzle",
+      "penalty": 1.0,
+      "paper_class_id": 11
+    },
+    "mug_aligned.unknown": {
+      "condition": "mug_aligned",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 12
+    },
+    "object_inside.inside": {
+      "condition": "object_inside",
+      "description": "Fully inside the target region",
+      "penalty": 0.0,
+      "paper_class_id": 13
+    },
+    "object_inside.boundary": {
+      "condition": "object_inside",
+      "description": "Straddles the boundary",
+      "penalty": 0.6,
+      "paper_class_id": 14
+    },
+    "object_inside.outside": {
+      "condition": "object_inside",
+      "description": "Not in the target region",
+      "penalty": 1.0,
+      "paper_class_id": 15
+    },
+    "object_inside.unknown": {
+      "condition": "object_inside",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 16
+    },
+    "object_counter.supported": {
+      "condition": "object_counter",
+      "description": "Supported at the target",
+      "penalty": 0.0,
+      "paper_class_id": 17
+    },
+    "object_counter.held": {
+      "condition": "object_counter",
+      "description": "Still supported by the gripper",
+      "penalty": 0.8,
+      "paper_class_id": 18
+    },
+    "object_counter.off_counter": {
+      "condition": "object_counter",
+      "description": "Away from the target",
+      "penalty": 1.0,
+      "paper_class_id": 19
+    },
+    "object_counter.unknown": {
+      "condition": "object_counter",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 20
+    },
+    "stable_placement.supported": {
+      "condition": "stable_placement",
+      "description": "Rests stably on the target surface",
+      "penalty": 0.0,
+      "paper_class_id": 21
+    },
+    "stable_placement.held": {
+      "condition": "stable_placement",
+      "description": "Still grasped",
+      "penalty": 0.8,
+      "paper_class_id": 22
+    },
+    "stable_placement.falling": {
+      "condition": "stable_placement",
+      "description": "Visibly tips or falls",
+      "penalty": 1.0,
+      "paper_class_id": 23
+    },
+    "stable_placement.uncertain_support": {
+      "condition": "stable_placement",
+      "description": "Support occluded or ambiguous",
+      "penalty": 1.0,
+      "paper_class_id": 24
+    },
+    "stable_placement.off_counter": {
+      "condition": "stable_placement",
+      "description": "Away from the required location",
+      "penalty": 1.0,
+      "paper_class_id": 25
+    },
+    "stable_placement.unknown": {
+      "condition": "stable_placement",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 26
+    },
+    "rack_target.reached": {
+      "condition": "rack_target",
+      "description": "At the target",
+      "penalty": 0.0,
+      "paper_class_id": 27
+    },
+    "rack_target.partial": {
+      "condition": "rack_target",
+      "description": "Progress, but short of the target",
+      "penalty": 0.6,
+      "paper_class_id": 28
+    },
+    "rack_target.wrong_direction": {
+      "condition": "rack_target",
+      "description": "No correct progress, or moved the wrong way",
+      "penalty": 1.0,
+      "paper_class_id": 29
+    },
+    "rack_target.unknown": {
+      "condition": "rack_target",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 30
+    },
+    "kettle_active.indicator_on": {
+      "condition": "kettle_active",
+      "description": "Direct state evidence, e.g., indicator, flame, or water flow",
+      "penalty": 0.0,
+      "paper_class_id": 31
+    },
+    "kettle_active.switch_active": {
+      "condition": "kettle_active",
+      "description": "Reliable evidence from the control, e.g., a switch or knob",
+      "penalty": 0.0,
+      "paper_class_id": 32
+    },
+    "kettle_active.visible_off": {
+      "condition": "kettle_active",
+      "description": "Clearly in the opposite state",
+      "penalty": 1.0,
+      "paper_class_id": 33
+    },
+    "kettle_active.no_visible_activation": {
+      "condition": "kettle_active",
+      "description": "No evidence of the required state",
+      "penalty": 1.0,
+      "paper_class_id": 34
+    },
+    "kettle_active.unknown": {
+      "condition": "kettle_active",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 35
+    },
+    "microwave_active.display_running": {
+      "condition": "microwave_active",
+      "description": "Display supports the target state",
+      "penalty": 0.0,
+      "paper_class_id": 36
+    },
+    "microwave_active.interior_active": {
+      "condition": "microwave_active",
+      "description": "Interior or other direct cue supports it",
+      "penalty": 0.0,
+      "paper_class_id": 37
+    },
+    "microwave_active.visible_off": {
+      "condition": "microwave_active",
+      "description": "Evidence of the opposite state",
+      "penalty": 1.0,
+      "paper_class_id": 38
+    },
+    "microwave_active.no_visible_activation": {
+      "condition": "microwave_active",
+      "description": "No evidence of the required state",
+      "penalty": 1.0,
+      "paper_class_id": 39
+    },
+    "microwave_active.unknown": {
+      "condition": "microwave_active",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 40
+    },
+    "spout_target.reached": {
+      "condition": "spout_target",
+      "description": "At the instructed direction",
+      "penalty": 0.0,
+      "paper_class_id": 41
+    },
+    "spout_target.partial": {
+      "condition": "spout_target",
+      "description": "Same direction, short of the target",
+      "penalty": 0.6,
+      "paper_class_id": 42
+    },
+    "spout_target.wrong_direction": {
+      "condition": "spout_target",
+      "description": "Wrong direction or no correct progress",
+      "penalty": 1.0,
+      "paper_class_id": 43
+    },
+    "spout_target.unknown": {
+      "condition": "spout_target",
+      "description": "Cannot be confirmed from the frames",
+      "penalty": 1.0,
+      "paper_class_id": 44
+    }
+  },
+  "action_specs": {
+    "AdjustToasterOvenTemperature": {
+      "goal": "按指令升高或降低烤箱温度设定",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "按指令升高或降低烤箱温度设定",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "AdjustWaterTemperature": {
+      "goal": "调节冷热水档位并保持流水",
+      "conditions": {
+        "rack_target": {
+          "weight": 0.7,
+          "rule": "冷热设置达到指令要求。",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        },
+        "kettle_active": {
+          "weight": 0.3,
+          "rule": "保持流水。",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "CheesyBread": {
+      "goal": "把指定奶酪放到指定面包上",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把指定奶酪放到指定面包上",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "CloseBlenderLid": {
+      "goal": "关闭搅拌机盖",
+      "conditions": {
+        "lid_seated": {
+          "weight": 1.0,
+          "rule": "关闭搅拌机盖",
+          "allowed": [
+            "lid_seated.seated",
+            "lid_seated.offset",
+            "lid_seated.open",
+            "lid_seated.unknown"
+          ]
+        }
+      }
+    },
+    "CloseCabinet": {
+      "goal": "关闭指定柜门",
+      "conditions": {
+        "door_closed": {
+          "weight": 1.0,
+          "rule": "关闭指定柜门",
+          "allowed": [
+            "door_closed.closed",
+            "door_closed.gap",
+            "door_closed.open",
+            "door_closed.unknown"
+          ]
+        }
+      }
+    },
+    "CloseDishwasher": {
+      "goal": "关闭洗碗机门",
+      "conditions": {
+        "door_closed": {
+          "weight": 1.0,
+          "rule": "关闭洗碗机门",
+          "allowed": [
+            "door_closed.closed",
+            "door_closed.gap",
+            "door_closed.open",
+            "door_closed.unknown"
+          ]
+        }
+      }
+    },
+    "CloseDrawer": {
+      "goal": "关闭指定抽屉",
+      "conditions": {
+        "door_closed": {
+          "weight": 1.0,
+          "rule": "关闭指定抽屉",
+          "allowed": [
+            "door_closed.closed",
+            "door_closed.gap",
+            "door_closed.open",
+            "door_closed.unknown"
+          ]
+        }
+      }
+    },
+    "CloseElectricKettleLid": {
+      "goal": "关闭电水壶盖",
+      "conditions": {
+        "lid_seated": {
+          "weight": 1.0,
+          "rule": "关闭电水壶盖",
+          "allowed": [
+            "lid_seated.seated",
+            "lid_seated.offset",
+            "lid_seated.open",
+            "lid_seated.unknown"
+          ]
+        }
+      }
+    },
+    "CloseFridge": {
+      "goal": "关闭冰箱门",
+      "conditions": {
+        "door_closed": {
+          "weight": 1.0,
+          "rule": "关闭冰箱门",
+          "allowed": [
+            "door_closed.closed",
+            "door_closed.gap",
+            "door_closed.open",
+            "door_closed.unknown"
+          ]
+        }
+      }
+    },
+    "CloseFridgeDrawer": {
+      "goal": "关闭冰箱内指定抽屉",
+      "conditions": {
+        "door_closed": {
+          "weight": 1.0,
+          "rule": "关闭冰箱内指定抽屉",
+          "allowed": [
+            "door_closed.closed",
+            "door_closed.gap",
+            "door_closed.open",
+            "door_closed.unknown"
+          ]
+        }
+      }
+    },
+    "CloseMicrowave": {
+      "goal": "关闭微波炉门",
+      "conditions": {
+        "door_closed": {
+          "weight": 1.0,
+          "rule": "关闭微波炉门",
+          "allowed": [
+            "door_closed.closed",
+            "door_closed.gap",
+            "door_closed.open",
+            "door_closed.unknown"
+          ]
+        }
+      }
+    },
+    "CloseOven": {
+      "goal": "关闭烤箱门",
+      "conditions": {
+        "door_closed": {
+          "weight": 1.0,
+          "rule": "关闭烤箱门",
+          "allowed": [
+            "door_closed.closed",
+            "door_closed.gap",
+            "door_closed.open",
+            "door_closed.unknown"
+          ]
+        }
+      }
+    },
+    "CloseStandMixerHead": {
+      "goal": "关闭厨师机机头",
+      "conditions": {
+        "door_closed": {
+          "weight": 1.0,
+          "rule": "关闭厨师机机头",
+          "allowed": [
+            "door_closed.closed",
+            "door_closed.gap",
+            "door_closed.open",
+            "door_closed.unknown"
+          ]
+        }
+      }
+    },
+    "CloseToasterOvenDoor": {
+      "goal": "关闭台式烤箱门",
+      "conditions": {
+        "door_closed": {
+          "weight": 1.0,
+          "rule": "关闭台式烤箱门",
+          "allowed": [
+            "door_closed.closed",
+            "door_closed.gap",
+            "door_closed.open",
+            "door_closed.unknown"
+          ]
+        }
+      }
+    },
+    "CoffeeServeMug": {
+      "goal": "把咖啡机出口下的杯子移到台面",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把咖啡机出口下的杯子移到台面",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "CoffeeSetupMug": {
+      "goal": "把杯子放在咖啡机出口下方",
+      "conditions": {
+        "mug_aligned": {
+          "weight": 0.7,
+          "rule": "把杯子放在咖啡机出口下方",
+          "allowed": [
+            "mug_aligned.aligned",
+            "mug_aligned.offset",
+            "mug_aligned.absent",
+            "mug_aligned.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把杯子放在咖啡机出口下方",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "LowerHeat": {
+      "goal": "降低水壶所在加热源的火力/档位",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "降低水壶所在加热源的火力/档位",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "MakeIcedCoffee": {
+      "goal": "把冰块放入咖啡杯",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "把冰块放入咖啡杯",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把冰块放入咖啡杯",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "NavigateKitchen": {
+      "goal": "到达指令指定的厨房设施位置",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "到达指令指定的厨房设施位置",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenBlenderLid": {
+      "goal": "打开搅拌机盖",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开搅拌机盖",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenCabinet": {
+      "goal": "打开指定柜门",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开指定柜门",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenDishwasher": {
+      "goal": "打开洗碗机门",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开洗碗机门",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenDrawer": {
+      "goal": "打开指定抽屉",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开指定抽屉",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenElectricKettleLid": {
+      "goal": "打开电水壶盖",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开电水壶盖",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenFridge": {
+      "goal": "打开冰箱门",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开冰箱门",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenFridgeDrawer": {
+      "goal": "打开冰箱内指定抽屉",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开冰箱内指定抽屉",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenMicrowave": {
+      "goal": "打开微波炉门",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开微波炉门",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenOven": {
+      "goal": "打开烤箱门",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开烤箱门",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenStandMixerHead": {
+      "goal": "打开厨师机机头",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开厨师机机头",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "OpenToasterOvenDoor": {
+      "goal": "打开台式烤箱门",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "打开台式烤箱门",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "PackDessert": {
+      "goal": "把指定甜点放入含指定食物的保鲜盒",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "甜点进入指令要求且已有指定内容物的目标保鲜盒。",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把指定甜点放入含指定食物的保鲜盒",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCabinetToCounter": {
+      "goal": "把目标物体从柜内移到台面",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从柜内移到台面",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCounterToBlender": {
+      "goal": "把目标物体从台面移到搅拌机容器内部",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "把目标物体从台面移到搅拌机容器内部",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台面移到搅拌机容器内部",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCounterToCabinet": {
+      "goal": "把目标物体从台面移到指定柜内",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "把目标物体从台面移到指定柜内",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台面移到指定柜内",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCounterToDrawer": {
+      "goal": "把目标物体从台面移到指定抽屉内部",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "把目标物体从台面移到指定抽屉内部",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台面移到指定抽屉内部",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCounterToMicrowave": {
+      "goal": "把目标物体从台面移到微波炉内部",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "把目标物体从台面移到微波炉内部",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台面移到微波炉内部",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCounterToOven": {
+      "goal": "把目标物体从台面移到烤箱内部",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "把目标物体从台面移到烤箱内部",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台面移到烤箱内部",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCounterToSink": {
+      "goal": "把目标物体从台面移到水槽目标区域",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台面移到水槽目标区域",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCounterToStandMixer": {
+      "goal": "把目标物体从台面移到厨师机碗内部",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "把目标物体从台面移到厨师机碗内部",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台面移到厨师机碗内部",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCounterToStove": {
+      "goal": "把目标物体从台面移到指定炉灶位置",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台面移到指定炉灶位置",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceCounterToToasterOven": {
+      "goal": "把目标物体从台面移到台式烤箱内部",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "把目标物体从台面移到台式烤箱内部",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台面移到台式烤箱内部",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceDrawerToCounter": {
+      "goal": "把目标物体从抽屉移到台面",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从抽屉移到台面",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceFridgeDrawerToShelf": {
+      "goal": "把目标物体从冰箱抽屉移到指定冰箱层架",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从冰箱抽屉移到指定冰箱层架",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceFridgeShelfToDrawer": {
+      "goal": "把目标物体从冰箱层架移到指定冰箱抽屉内部",
+      "conditions": {
+        "object_inside": {
+          "weight": 0.7,
+          "rule": "把目标物体从冰箱层架移到指定冰箱抽屉内部",
+          "allowed": [
+            "object_inside.inside",
+            "object_inside.boundary",
+            "object_inside.outside",
+            "object_inside.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从冰箱层架移到指定冰箱抽屉内部",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceMicrowaveToCounter": {
+      "goal": "把目标物体从微波炉移到台面",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从微波炉移到台面",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceSinkToCounter": {
+      "goal": "把目标物体从水槽移到台面/指令指定盘子",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "把目标物体从水槽移到台面/指令指定盘子",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从水槽移到台面/指令指定盘子",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceStoveToCounter": {
+      "goal": "把目标物体从炉灶移到台面",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从炉灶移到台面",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceToasterOvenToCounter": {
+      "goal": "把目标物体从台式烤箱移到台面",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从台式烤箱移到台面",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PickPlaceToasterToCounter": {
+      "goal": "把目标物体从烤面包机移到台面",
+      "conditions": {
+        "object_counter": {
+          "weight": 0.7,
+          "rule": "以指令指定的目标承托面或目标区域判断，不能把任意台面算作成功。",
+          "allowed": [
+            "object_counter.supported",
+            "object_counter.held",
+            "object_counter.off_counter",
+            "object_counter.unknown"
+          ]
+        },
+        "stable_placement": {
+          "weight": 0.3,
+          "rule": "把目标物体从烤面包机移到台面",
+          "allowed": [
+            "stable_placement.supported",
+            "stable_placement.held",
+            "stable_placement.falling",
+            "stable_placement.uncertain_support",
+            "stable_placement.off_counter",
+            "stable_placement.unknown"
+          ]
+        }
+      }
+    },
+    "PreheatOven": {
+      "goal": "转动温度旋钮使烤箱进入预热设定",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "转动温度旋钮使烤箱进入预热设定",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "SlideDishwasherRack": {
+      "goal": "按指令方向滑动洗碗机篮架",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "按指令方向滑动洗碗机篮架",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "SlideOvenRack": {
+      "goal": "按指令方向滑动烤箱层架",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "按指令方向滑动烤箱层架",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "SlideToasterOvenRack": {
+      "goal": "按指令方向滑动台式烤箱层架",
+      "conditions": {
+        "rack_target": {
+          "weight": 1.0,
+          "rule": "按指令方向滑动台式烤箱层架",
+          "allowed": [
+            "rack_target.reached",
+            "rack_target.partial",
+            "rack_target.wrong_direction",
+            "rack_target.unknown"
+          ]
+        }
+      }
+    },
+    "StartCoffeeMachine": {
+      "goal": "按咖啡机按钮触发供咖啡",
+      "conditions": {
+        "kettle_active": {
+          "weight": 1.0,
+          "rule": "目标是指令指定的运行、启动或流水；仅靠近控制器不算。",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOffMicrowave": {
+      "goal": "按停止键停止微波炉",
+      "conditions": {
+        "microwave_active": {
+          "weight": 1.0,
+          "rule": "目标是停止或关闭。原状态编码在此按目标相关语义解释。可见关闭或停止为满足，仍运行或流水为相反状态。",
+          "allowed": [
+            "microwave_active.display_running",
+            "microwave_active.interior_active",
+            "microwave_active.visible_off",
+            "microwave_active.no_visible_activation",
+            "microwave_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOffSinkFaucet": {
+      "goal": "关闭水龙头水流",
+      "conditions": {
+        "kettle_active": {
+          "weight": 1.0,
+          "rule": "目标是停止或关闭。原状态编码在此按目标相关语义解释。可见关闭或停止为满足，仍运行或流水为相反状态。",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOffStove": {
+      "goal": "关闭指定炉头",
+      "conditions": {
+        "kettle_active": {
+          "weight": 1.0,
+          "rule": "目标是停止或关闭。原状态编码在此按目标相关语义解释。可见关闭或停止为满足，仍运行或流水为相反状态。",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOnBlender": {
+      "goal": "按电源键启动搅拌机",
+      "conditions": {
+        "kettle_active": {
+          "weight": 1.0,
+          "rule": "目标是指令指定的运行、启动或流水；仅靠近控制器不算。",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOnElectricKettle": {
+      "goal": "触发电水壶开关使其开启",
+      "conditions": {
+        "kettle_active": {
+          "weight": 1.0,
+          "rule": "触发电水壶开关使其开启",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOnMicrowave": {
+      "goal": "按启动键启动微波炉",
+      "conditions": {
+        "microwave_active": {
+          "weight": 1.0,
+          "rule": "按启动键启动微波炉",
+          "allowed": [
+            "microwave_active.display_running",
+            "microwave_active.interior_active",
+            "microwave_active.visible_off",
+            "microwave_active.no_visible_activation",
+            "microwave_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOnSinkFaucet": {
+      "goal": "打开指定水龙头使其流水",
+      "conditions": {
+        "kettle_active": {
+          "weight": 1.0,
+          "rule": "目标是指令指定的运行、启动或流水；仅靠近控制器不算。",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOnStove": {
+      "goal": "开启指定炉头",
+      "conditions": {
+        "kettle_active": {
+          "weight": 1.0,
+          "rule": "目标是指令指定的运行、启动或流水；仅靠近控制器不算。",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOnToaster": {
+      "goal": "压下烤面包机杠杆启动",
+      "conditions": {
+        "kettle_active": {
+          "weight": 1.0,
+          "rule": "目标是指令指定的运行、启动或流水；仅靠近控制器不算。",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnOnToasterOven": {
+      "goal": "开启台式烤箱",
+      "conditions": {
+        "kettle_active": {
+          "weight": 1.0,
+          "rule": "目标是指令指定的运行、启动或流水；仅靠近控制器不算。",
+          "allowed": [
+            "kettle_active.indicator_on",
+            "kettle_active.switch_active",
+            "kettle_active.visible_off",
+            "kettle_active.no_visible_activation",
+            "kettle_active.unknown"
+          ]
+        }
+      }
+    },
+    "TurnSinkSpout": {
+      "goal": "按指令方向旋转水龙头出水管",
+      "conditions": {
+        "spout_target": {
+          "weight": 1.0,
+          "rule": "按指令方向旋转水龙头出水管",
+          "allowed": [
+            "spout_target.reached",
+            "spout_target.partial",
+            "spout_target.wrong_direction",
+            "spout_target.unknown"
+          ]
+        }
+      }
+    }
+  },
+  "condition_semantics": {
+    "door_closed": "A door, drawer, or appliance head is fully closed",
+    "lid_seated": "A lid is seated on its opening",
+    "mug_aligned": "The mug is under the dispenser",
+    "object_inside": "The object is fully inside the instructed container",
+    "object_counter": "The object is on the instructed surface or region",
+    "stable_placement": "The object is released and rests stably",
+    "rack_target": "A part, setting, or robot pose reaches the instructed target",
+    "kettle_active": "A device reaches the instructed on, off, or running state",
+    "microwave_active": "An appliance reaches the instructed running state",
+    "spout_target": "The faucet spout reaches the instructed direction"
+  }
+}
