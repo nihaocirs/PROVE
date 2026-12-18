@@ -19,7 +19,7 @@ Instructions for AI coding agents (e.g., Codex) setting up and verifying this re
 4. Never commit datasets, credentials, model weights, virtual environments, or generated runs (`benchmark/`, `models/`, `weights/`, `samples/`, `runs/`).
 
 ## Assets & Downloads
-Check whether the following paths/env vars already exist before downloading anything; report missing assets and private-repo auth requirements (`hf auth login`) first:
+Check whether the following paths and environment variables already exist before downloading anything. Report any missing assets first.
 - `PROVE_BENCH_DIR`: `PROVE-Bench` (`nihaocris/PROVE-Bench` Hugging Face dataset)
 - `BASE_8B`: `Qwen/Qwen3-VL-8B-Instruct` (for `prove/evaluate.py`)
 - `BASE_4B`: `Qwen/Qwen3.5-4B` (for `prove_lite/infer.py`)
