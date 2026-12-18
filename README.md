@@ -85,7 +85,6 @@ This writes `samples/manifest.json` (model inputs) and `samples/labels.json` (hu
 
 - **Labels:** 3,762 successes / 2,738 failures (`annotations/human-labels.jsonl`), valid for the original Xiaomi-Robotics-1 rollouts only.
 - **Six-frame coverage:** Frames span `-1.0, -0.8, -0.6, -0.4, -0.2, 0.0 s`. Episode `p0538-r03` has 1 frame, so six-frame evaluation covers 6,499 episodes.
-- **Data note:** The current manifest's `native_success` field differs from the simulator row in Table 2; this discrepancy is under investigation.
 
 </details>
 
