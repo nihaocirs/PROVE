@@ -63,7 +63,6 @@ Download [PROVE-Bench](https://huggingface.co/datasets/nihaocris/PROVE-Bench) (6
 ```bash
 python3.12 -m venv .venv-data
 .venv-data/bin/python -m pip install huggingface_hub pillow
-.venv-data/bin/hf auth login
 
 export PROVE_BENCH_DIR="$PWD/benchmark"
 .venv-data/bin/hf download nihaocris/PROVE-Bench --repo-type dataset --local-dir "$PROVE_BENCH_DIR"
