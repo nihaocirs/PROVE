@@ -1,129 +1,146 @@
-<h1 align="center">PROVE</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/figures/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/figures/logo.png">
+    <img src="docs/figures/logo.png" height="34" alt="PROVE">
+  </picture>
+  PROVE
+</h1>
 <p align="center"><strong>Predict-to-Specify and Observe-to-Verify for Human-Aligned Evaluation of Mobile Manipulation</strong></p>
-<p align="center"><a href="PROVE-release-private/paper/PROVE.pdf">Paper</a> · <a href="#when-the-simulator-reports-success">Examples</a> · <a href="#results">Results</a> · <a href="#setup">Setup</a> · <a href="#prove">PROVE</a> · <a href="#prove-lite">PROVE-Lite</a> · <a href="#citation">Citation</a></p>
 
-**Did the robot finish the task?** A mug can reach the inside of a cabinet while the robot still holds it. PROVE checks whether the shelf supports the mug and whether the gripper has released it. When an attempt fails, the evaluator can explain which condition the robot missed.
+<p align="center">
+  <a href="https://sj-li.com/projects/prove/"><img src="https://img.shields.io/badge/Project-Page-0969da.svg" alt="Project Page"></a>
+  <a href="https://arxiv.org/abs/2611.33733"><img src="https://img.shields.io/badge/arXiv-2611.33733-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://huggingface.co/datasets/nihaocris/XR1-Val6500"><img src="https://img.shields.io/badge/HuggingFace-PROVE--Bench-ffd21e.svg" alt="PROVE-Bench Dataset"></a>
+  <a href="https://huggingface.co/nihaocris/PROVE-Lite"><img src="https://img.shields.io/badge/HuggingFace-PROVE--Lite-ffd21e.svg" alt="PROVE-Lite Checkpoint"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="Apache-2.0 License"></a>
+</p>
 
-## When the simulator reports success
+**Did the robot finish the task?** A mug can sit inside a cabinet while the gripper is still holding it—simulator predicates often accept such failures without explaining why. We release two evaluators for different budgets:
 
-For these three examples, the benchmark manifest records simulator success. The PROVE column shows the archived M3 predictions for these episodes. Each animation shows the last second of the rollout from the left, right, and wrist cameras. Select an animation to view it at full size.
+- **PROVE (8B · offline evaluation):** Multi-stage frozen VLM pipeline (`Qwen3-VL-8B-Instruct`). Specifies physical success conditions from the instruction, initial scene, object reference, and a predicted goal image, then verifies those locked conditions against real terminal frames only (**96.83%** human agreement).
+- **PROVE-Lite (4B · fast / RL reward):** Reference-free single-pass model distilled from PROVE onto `Qwen3.5-4B` (LoRA + decision/condition heads). Takes terminal frames only and predicts success, per-condition diagnoses, and a graded terminal reward in one forward pass (**38× faster**, **~half VRAM**).
+
+## Examples
+
+In all three `PROVE-Bench` rollouts below, the simulator reports success while PROVE (M3) and human reviewers reject them. Each clip shows the final second from the left, right, and wrist cameras.
 
 | Task | Terminal views | Simulator | PROVE (M3) | Human |
 |---|---|:---:|:---:|:---:|
-| **Position the mug**<br>`t00-s00-r09` | [![Pick the mug from the counter and place it under the coffee machine dispenser.](docs/figures/t00-s00-r09.gif)](docs/figures/t00-s00-r09.gif) | Success | Failure | Failure |
-| **Close the dishwasher**<br>`t02-s00-r00` | [![Close the dishwasher door.](docs/figures/t02-s00-r00.gif)](docs/figures/t02-s00-r00.gif) | Success | Failure | Failure |
-| **Lower the heat**<br>`p0016-r01` | [![Lower the heat of the kettle.](docs/figures/p0016-r01.gif)](docs/figures/p0016-r01.gif) | Success | Failure | Failure |
+| **Position the mug**<br>`t00-s00-r09` | [![Pick the mug from the counter and place it under the coffee machine dispenser.](docs/figures/t00-s00-r09.gif)](docs/figures/t00-s00-r09.gif) | ✅ Success | ❌ Failure | ❌ Failure |
+| **Close the dishwasher**<br>`t02-s00-r00` | [![Close the dishwasher door.](docs/figures/t02-s00-r00.gif)](docs/figures/t02-s00-r00.gif) | ✅ Success | ❌ Failure | ❌ Failure |
+| **Lower the heat**<br>`p0016-r01` | [![Lower the heat of the kettle.](docs/figures/p0016-r01.gif)](docs/figures/p0016-r01.gif) | ✅ Success | ❌ Failure | ❌ Failure |
 
 ## Results
 
-The following results are from [Tables 2 and 4](PROVE-release-private/paper/PROVE.pdf). Table 2 compares evaluator decisions with human labels on **6,500 rollouts across 65 actions**. Lower error rates are better. Latency and peak GPU memory were measured on one NVIDIA RTX PRO 4500.
+Evaluated on **PROVE-Bench** (6,500 rollouts across 65 RoboCasa365 atomic actions).
 
-| Evaluator | Agreement ↑ | Wrong acceptance ↓ | Success rejection ↓ | Seconds / episode ↓ | Peak GB ↓ |
-|---|---:|---:|---:|---:|---:|
-| Simulator predicate | 69.09% | 22.32% | 37.16% | — | — |
-| GPT-6.1 Sol direct judge | 86.12% | 14.50% | 13.42% | — | — |
-| PROVE (M3, 8B) | **96.83%** | **5.84%** | **1.22%** | 10.21 | 16.95 |
-| PROVE-Lite (4B) | 91.20% | 6.21% | 10.69% | **0.27** | **8.97** |
+| Evaluator | Human Agreement ↑ | Inference Time (s / ep) ↓ | Peak GPU Mem (GB) ↓ |
+|---|---:|---:|---:|
+| Simulator predicate | 69.09% | — | — |
+| GPT-6.1 Sol direct judge | 86.12% | — | — |
+| PROVE (8B, multi-stage) | **96.83%** | 10.21 | 16.95 |
+| PROVE-Lite (4B, single-pass) | 91.20% | **0.27** | **8.97** |
 
-Wrong acceptance counts human failures judged successful. Success rejection counts human successes judged failed. Each rate uses its own human reference class as the denominator.
-
-**Data note.** The current benchmark manifest's `native_success` field yields different aggregate results from the simulator row in Table 2. The source of the discrepancy remains unresolved.
+- **Human Agreement:** Percentage of rollouts matching human success/failure labels.
+- **Inference Time & Peak GPU Mem:** Seconds per episode and peak VRAM on a single NVIDIA RTX PRO 4500.
 
 ## Setup
 
-Use Linux, Python 3.12 and a CUDA GPU with BF16 support. From the repository root, enter the source directory and run the remaining commands there. Choose one evaluator to install. Both accept the same prepared examples.
-
-```bash
-cd PROVE-release-private
-```
+Requires Linux, Python 3.12, and a CUDA GPU with BF16 support. Run all commands from the repository root, and keep `.venv-prove` and `.venv-lite` separate.
 
 <details>
-<summary><strong>Set up with Codex</strong></summary>
+<summary><strong>One-Click Setup with Codex</strong></summary>
 
-Copy this prompt into Codex from the repository root.
+Open Codex at the repository root and paste:
 
-> Read README.md and PROVE-release-private/AGENTS.md. Run the commands inside PROVE-release-private/. Check Python, GPU and BF16 availability. Set up PROVE-Lite in its own environment. Check XR1_DIR, BASE_4B and LITE_CKPT, and report missing assets before downloading anything. Prepare three examples, run inference in a fresh output directory and verify that each episode has a verdict, condition checks and reward. Report actual results and any failures.
+> Read `README.md` and `AGENTS.md`. Verify Python 3.12, CUDA, and BF16 availability. Set up PROVE-Lite in `.venv-lite`. Check `PROVE_BENCH_DIR`, `BASE_4B`, and `LITE_CKPT`, and report missing assets before downloading. Prepare three examples with `prepare_samples.py`, run `prove_lite/infer.py` to a fresh output file, and verify each episode's `episode_id`, `label`, `checks`, `completion`, and `terminal_reward`.
 
 </details>
 
-### XR1-Val6500
-
-Xiaomi-Robotics-1 executed 10 rollouts in each of 10 scenes for each of 65 RoboCasa365 actions. Human reviewers labeled 3,762 successes and 2,738 failures.
-
-Use a local validation export. Set `XR1_DIR` to the directory containing the four manifests below. Download [XR1-Val6500](https://huggingface.co/datasets/nihaocris/XR1-Val6500) and the [PROVE-Lite checkpoint](https://huggingface.co/nihaocris/PROVE-Lite) with the Hugging Face CLI. Private repositories require an authorized account.
-
-<details>
-<summary>Files, timestamps and episode coverage</summary>
-
-- `initial-manifest.jsonl`, `object-reference-manifest.jsonl` and `wm-goal-manifest.jsonl` index the reference images.
-- `final-frames-manifest.jsonl` records instructions, native outcomes, timestamps and image hashes. Each of the 38,995 terminal JPEGs contains left, right and wrist views.
-- `annotations/human-labels.jsonl` contains human verdicts. Join by episode ID within the original XR1 collection.
-- Six frames span the final second at −1.0, −0.8, −0.6, −0.4, −0.2 and 0 seconds. One episode, `p0538-r03`, has a single frame. The six-frame evaluation covers 6,499 episodes. Report this denominator separately from the full benchmark.
-
-</details>
+Download [PROVE-Bench](https://huggingface.co/datasets/nihaocris/XR1-Val6500) (6,500 rollouts; 38,995 terminal three-view images) and prepare three disagreement examples:
 
 ```bash
 python3.12 -m venv .venv-data
-.venv-data/bin/python -m pip install huggingface_hub
+.venv-data/bin/python -m pip install huggingface_hub pillow
 .venv-data/bin/hf auth login
-export XR1_DIR="$PWD/benchmark"
-.venv-data/bin/hf download nihaocris/XR1-Val6500 --repo-type dataset --local-dir "$XR1_DIR"
+
+export PROVE_BENCH_DIR="$PWD/benchmark"
+.venv-data/bin/hf download nihaocris/XR1-Val6500 --repo-type dataset --local-dir "$PROVE_BENCH_DIR"
 (
   set -e
-  cd "$XR1_DIR"
+  cd "$PROVE_BENCH_DIR"
   sha256sum -c SHA256SUMS
   for role in final-frames initial object-reference wm-goal; do
     tar -xf "$role.tar" --skip-old-files --no-same-owner
   done
 )
-.venv-data/bin/python -m pip install pillow
-.venv-data/bin/python prepare_samples.py "$XR1_DIR" --limit 3
+.venv-data/bin/python prepare_samples.py "$PROVE_BENCH_DIR" --limit 3
 ```
 
-This selects the first three six-frame episodes where the simulator and human labels disagree. The script verifies the image hashes and separates the three camera views. It writes model inputs to `samples/manifest.json` and reference labels to `samples/labels.json`. Use `--limit 0 --out evaluation` to prepare all 6,499 six-frame episodes. Keep the source images in place.
+This writes `samples/manifest.json` (model inputs) and `samples/labels.json` (human verdicts). Pass `--limit 0 --out evaluation` to prepare all 6,499 six-frame episodes.
+
+<details>
+<summary>Benchmark details &amp; notes</summary>
+
+- **Labels:** 3,762 successes / 2,738 failures (`annotations/human-labels.jsonl`), valid for the original Xiaomi-Robotics-1 rollouts only.
+- **Six-frame coverage:** Frames span `-1.0, -0.8, -0.6, -0.4, -0.2, 0.0 s`. Episode `p0538-r03` has 1 frame, so six-frame evaluation covers 6,499 episodes.
+- **Data note:** The current manifest's `native_success` field differs from the simulator row in Table 2; this discrepancy is under investigation.
+
+</details>
 
 ## PROVE
 
-![PROVE uses a proposed goal to specify success, then verifies each condition against observed frames.](docs/figures/prove.png)
+<p align="center"><img width="720" src="docs/figures/prove.png" alt="PROVE overview"></p>
 
-**Predict to specify.** A frozen Qwen3-VL-8B-Instruct model derives conditions from the instruction (M1), refines them with the initial scene and object reference (M2), then uses a goal image generated by gpt-image-2 (M3).
-
-**Observe to verify.** The verifier checks the conditions against recorded terminal frames. The generated goal guides specification only. The example uses existing goal images and requires no image-generation API call.
+Runs progressive specification (`M1` → `M2` → `M3`) and terminal verification on one frozen [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) backbone using pre-generated goal images in `PROVE-Bench` (no image-generation API call required).
 
 ```bash
-export BASE_8B=/path/to/Qwen3-VL-8B-Instruct
+export BASE_8B="$PWD/models/Qwen3-VL-8B-Instruct"
+.venv-data/bin/hf download Qwen/Qwen3-VL-8B-Instruct --local-dir "$BASE_8B"
+
 python3.12 -m venv .venv-prove
 .venv-prove/bin/python -m pip install -r prove/requirements.txt
+
 .venv-prove/bin/python prove/evaluate.py --model "$BASE_8B" \
   --manifest samples/manifest.json --methods M3 --output runs/prove
 .venv-prove/bin/python prove/metrics.py --predictions runs/prove \
   --labels samples/labels.json --methods M3 --output runs/prove/metrics.json
 ```
 
-Inspect `runs/prove/M3.json` and `runs/prove/errors.json`. To compare all stages, use `--methods M1 M2 M3` in both commands and choose a new run directory. [Base model](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [Input format](PROVE-release-private/prove/input_example.json)
+Use `--methods M1 M2 M3` in a fresh output directory to compare all stages. See [prove/input_example.json](prove/input_example.json) for the input schema.
 
 ## PROVE-Lite
 
-PROVE-Lite is a 4B evaluator distilled from PROVE. It uses the instruction, task schema and six terminal observations. One forward pass predicts success and diagnoses individual conditions without reference images. A graded reward combines binary success (80%) with condition completion (20%).
-
-<p align="center"><img width="490" src="docs/figures/prove-lite.png" alt="Offline labeling, single-pass diagnosis and graded policy reward"></p>
-
-Use the [Qwen3.5-4B base model](https://huggingface.co/Qwen/Qwen3.5-4B). Point `LITE_CKPT` at the extracted directory containing `adapter/`, `condition.pt`, `decision.pt` and `metadata.json`.
+Reference-free single-pass evaluator distilled onto [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B). Outputs binary `label`, per-condition `checks`, `completion`, and graded `terminal_reward` (80% binary + 20% condition completion).
 
 ```bash
-export BASE_4B=/path/to/Qwen3.5-4B
+export BASE_4B="$PWD/models/Qwen3.5-4B"
+.venv-data/bin/hf download Qwen/Qwen3.5-4B --local-dir "$BASE_4B"
+
 .venv-data/bin/hf download nihaocris/PROVE-Lite --local-dir weights
 (cd weights && sha256sum -c SHA256SUMS)
 export LITE_CKPT="$PWD/weights/checkpoint"
+
 python3.12 -m venv .venv-lite
 .venv-lite/bin/python -m pip install -r prove_lite/requirements.txt
+
 .venv-lite/bin/python prove_lite/infer.py --base "$BASE_4B" \
   --checkpoint "$LITE_CKPT" --manifest samples/manifest.json \
   --output runs/lite/predictions.json
 ```
 
-Use a fresh output filename for each run. Inspect [the reward function](PROVE-release-private/prove_lite/reward.py) and [the condition schema](PROVE-release-private/prove_lite/schema.json) to interpret predictions.
+Use a fresh `--output` path for each run. See [prove_lite/reward.py](prove_lite/reward.py) and [prove_lite/schema.json](prove_lite/schema.json) for condition definitions and severity weights. *(This release provides inference and reward code only; training data and training scripts are not included.)*
 
 ## Citation
 
-*PROVE: Predict-to-Specify and Observe-to-Verify for Human-Aligned Evaluation of Mobile Manipulation.* [Manuscript](PROVE-release-private/paper/PROVE.pdf).
+```bibtex
+@article{lyu2026prove,
+  title={PROVE: Predict-to-Specify and Observe-to-Verify for Human-Aligned Evaluation of Mobile Manipulation},
+  author={Lyu, Bowen and Liu, Yunan and Fan, Liaoyuan and Cheng, Qinchuan and Duan, Jiafei and Tan, Cheston and Li, Shijie},
+  journal={arXiv preprint arXiv:2611.33733},
+  year={2026}
+}
+```
+
+Built on [RoboCasa365](https://github.com/robocasa/robocasa) and [Qwen](https://huggingface.co/Qwen).

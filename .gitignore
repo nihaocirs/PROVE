@@ -1,0 +1,21 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv*/
+venv/
+
+# Downloaded assets, datasets, weights, and credentials
+benchmark/
+models/
+weights/
+.env
+*.token
+
+# Generated evaluation inputs & outputs
+samples/
+evaluation/
+runs/
+
+# OS files
+.DS_Store
