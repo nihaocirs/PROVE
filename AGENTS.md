@@ -20,7 +20,7 @@ Instructions for AI coding agents (e.g., Codex) setting up and verifying this re
 
 ## Assets & Downloads
 Check whether the following paths/env vars already exist before downloading anything; report missing assets and private-repo auth requirements (`hf auth login`) first:
-- `PROVE_BENCH_DIR`: `PROVE-Bench` (`nihaocris/XR1-Val6500` Hugging Face dataset)
+- `PROVE_BENCH_DIR`: `PROVE-Bench` (`nihaocris/PROVE-Bench` Hugging Face dataset)
 - `BASE_8B`: `Qwen/Qwen3-VL-8B-Instruct` (for `prove/evaluate.py`)
 - `BASE_4B`: `Qwen/Qwen3.5-4B` (for `prove_lite/infer.py`)
 - `LITE_CKPT`: `nihaocris/PROVE-Lite` extracted `checkpoint/` directory containing `adapter/`, `condition.pt`, `decision.pt`, and `metadata.json`

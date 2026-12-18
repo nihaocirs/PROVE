@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://sj-li.com/projects/prove/"><img src="https://img.shields.io/badge/Project-Page-0969da.svg" alt="Project Page"></a>
   <a href="https://arxiv.org/abs/2611.33733"><img src="https://img.shields.io/badge/arXiv-2611.33733-b31b1b.svg" alt="arXiv"></a>
-  <a href="https://huggingface.co/datasets/nihaocris/XR1-Val6500"><img src="https://img.shields.io/badge/HuggingFace-PROVE--Bench-ffd21e.svg" alt="PROVE-Bench Dataset"></a>
+  <a href="https://huggingface.co/datasets/nihaocris/PROVE-Bench"><img src="https://img.shields.io/badge/HuggingFace-PROVE--Bench-ffd21e.svg" alt="PROVE-Bench Dataset"></a>
   <a href="https://huggingface.co/nihaocris/PROVE-Lite"><img src="https://img.shields.io/badge/HuggingFace-PROVE--Lite-ffd21e.svg" alt="PROVE-Lite Checkpoint"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="Apache-2.0 License"></a>
 </p>
@@ -58,7 +58,7 @@ Open Codex at the repository root and paste:
 
 </details>
 
-Download [PROVE-Bench](https://huggingface.co/datasets/nihaocris/XR1-Val6500) (6,500 rollouts; 38,995 terminal three-view images) and prepare three disagreement examples:
+Download [PROVE-Bench](https://huggingface.co/datasets/nihaocris/PROVE-Bench) (6,500 rollouts; 38,995 terminal three-view images) and prepare three disagreement examples:
 
 ```bash
 python3.12 -m venv .venv-data
@@ -66,7 +66,7 @@ python3.12 -m venv .venv-data
 .venv-data/bin/hf auth login
 
 export PROVE_BENCH_DIR="$PWD/benchmark"
-.venv-data/bin/hf download nihaocris/XR1-Val6500 --repo-type dataset --local-dir "$PROVE_BENCH_DIR"
+.venv-data/bin/hf download nihaocris/PROVE-Bench --repo-type dataset --local-dir "$PROVE_BENCH_DIR"
 (
   set -e
   cd "$PROVE_BENCH_DIR"
