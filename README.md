@@ -35,12 +35,12 @@ In all three `PROVE-Bench` rollouts below, the simulator reports success while P
 
 Evaluated on **PROVE-Bench** (6,500 rollouts across 65 RoboCasa365 atomic actions).
 
-| Evaluator | Human Agreement ↑ | Inference Time (s / ep) ↓ | Peak GPU Mem (GB) ↓ |
+| Evaluator | Human Agreement&nbsp;↑ | Inference Time (s/ep)&nbsp;↓ | Peak GPU Mem (GB)&nbsp;↓ |
 |---|---:|---:|---:|
-| Simulator predicate | 69.09% | — | — |
-| GPT-6.1 Sol direct judge | 86.12% | — | — |
-| PROVE (8B, multi-stage) | **96.83%** | 10.21 | 16.95 |
-| PROVE-Lite (4B, single-pass) | 91.20% | **0.27** | **8.97** |
+| Simulator&nbsp;predicate | 69.09% | — | — |
+| GPT&#8209;6.1&nbsp;Sol&nbsp;direct&nbsp;judge | 86.12% | — | — |
+| PROVE&nbsp;(8B,&nbsp;multi&#8209;stage) | **96.83%** | 10.21 | 16.95 |
+| PROVE&#8209;Lite&nbsp;(4B,&nbsp;single&#8209;pass) | 91.20% | **0.27** | **8.97** |
 
 - **Human Agreement:** Percentage of rollouts matching human success/failure labels.
 - **Inference Time & Peak GPU Mem:** Seconds per episode and peak VRAM on a single NVIDIA RTX PRO 4500.
